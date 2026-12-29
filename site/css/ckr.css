@@ -1,0 +1,1352 @@
+/* ============================================================
+   CKR Marketing — общие стили новых страниц
+   (Рерайт сайта, Лендинг за 3 дня, Ваша реклама глазами клиента,
+   Редизайн сайта).
+
+   Подключается ПОСЛЕ стилей шаблона eshop_bootstrap_v4
+   (bootstrap, center_context.css, style.min.css).
+
+   Используемые существующие классы сайта:
+   .container .row .col-*          — сетка Bootstrap 5
+   .inner-padding .p-header        — вертикальные отступы секций
+   .fs-h1..fs-h5 .fs-textBig .fs-text .fs-textSmall .fs-14
+   .ff-Bold .ff-SemiBold           — типографика
+   .bg-breeze .bg-midnight .bg-color_breeze .bg-color_midnight
+   .text-sapphire .text-gray .text-granite .text-golden
+   .text-midnight .text-breeze .text-eclipse .text-darkbrown
+   .modal-btn .action-btn .btn-wrapper .btn-middle
+   .bx-breadcrumb*  .faq .accordion*  .cooperation .profile__form
+
+   Новые классы:
+   .rerait-* — страница «Рерайт сайта»
+   .ckr-*    — общие блоки новых страниц (landings / advert / redesign)
+   ============================================================ */
+
+
+/* ---------- Бейдж секции ----------
+   На сайте .badge-text задан внутри .first-banner и .platform_wrapper,
+   поэтому выносим общий вариант для повторяющихся бейджей секций. */
+.badge-text {
+	position: relative;
+	display: inline-block;
+	color: #3D3F41;
+	font-size: 14px;
+	font-weight: bold;
+	text-transform: uppercase;
+	padding-left: 45px;
+}
+.badge-text::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 35px;
+	height: 3px;
+	background-color: var(--golden);
+}
+.badge-text_light { color: var(--breeze); }       /* на тёмном фоне */
+.badge-text_gold { color: var(--golden); }        /* золотой текст на тёмном */
+.badge-text_dark::before { background-color: var(--midnight); }
+
+
+/* ---------- Хлебные крошки ----------
+   Разметка сайтовая (.bx-breadcrumb*); стрелка fa-angle-right тянется
+   из font-awesome Битрикса — добавляем запасной вариант без него. */
+.bx-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 25px 0 0; }
+.bx-breadcrumb-item-angle { font-style: normal; color: var(--gray); }
+.bx-breadcrumb-item-angle.fa-angle-right::before { content: '/'; font-family: inherit; }
+.bx-breadcrumb-item-text { color: var(--gray); font-size: 14px; }
+.bx-breadcrumb-item:last-child .bx-breadcrumb-item-text { color: var(--lightblack); }
+
+
+/* ---------- Кнопки первого экрана ----------
+   Цвета по макету: основная — тёмная, вторичная — светлая.
+   Геометрия повторяет сайтовые .modal-btn / .action-btn. */
+.rerait-btn-dark {
+	color: #FFFFFF;
+	background-color: #111923;
+	padding: 17px 25px;
+	border-radius: 8px;
+	font-weight: bold;
+	font-size: 14px;
+}
+.rerait-btn-dark .rerait-btn-arrow { padding-left: 8px; }
+.rerait-btn-light {
+	color: #111923 !important;
+	background-color: #FFFFFF;
+	border: 1px solid var(--beard);
+	padding: 17px 25px;
+	border-radius: 8px;
+	font-weight: bold;
+	font-size: 14px;
+}
+.ckr-btn-yellow {
+	color: #111923;
+	background-color: var(--golden);
+	padding: 17px 25px;
+	border-radius: 8px;
+	font-weight: bold;
+	font-size: 14px;
+}
+.ckr-btn-yellow:hover { background-color: var(--lightgold); color: #111923; }
+
+
+/* ---------- Full-bleed фоны ----------
+   Тот же паттерн, что у сайтовых .bg-color_breeze/.bg-color_midnight
+   (::before на 100vw, секции нужен position-relative). */
+.bg-color_white { position: relative; }
+.bg-color_white::before {
+	content: ''; position: absolute; top: 0; left: 50%;
+	transform: translateX(-50%); width: 100vw; height: 100%;
+	background: #FFFFFF; z-index: -1;
+}
+.bg-color_ink { position: relative; }              /* #0F1724 — тёмные секции advert/redesign */
+.bg-color_ink::before {
+	content: ''; position: absolute; top: 0; left: 50%;
+	transform: translateX(-50%); width: 100vw; height: 100%;
+	background: #0F1724; z-index: -1;
+}
+.bg-color_graphite { position: relative; }         /* #1E2A36 — тёмная секция landings */
+.bg-color_graphite::before {
+	content: ''; position: absolute; top: 0; left: 50%;
+	transform: translateX(-50%); width: 100vw; height: 100%;
+	background: #1E2A36; z-index: -1;
+}
+
+
+/* ---------- Первый экран ---------- */
+
+
+.rerait-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--white);
+	border-radius: 12px;
+	padding: 12px 18px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--lightblack);
+}
+.rerait-tag__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--golden);
+	color: var(--lightblack);
+	flex: none;
+}
+.rerait-tag__icon svg { width: 18px; height: 18px; }
+
+/* Готовая иллюстрация hero (выгружена из макета) + золотое свечение */
+.ckr-hero__img { position: relative; }
+.ckr-hero__img::before {
+	content: '';
+	position: absolute;
+	top: 6%;
+	left: 12%;
+	width: 72%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--golden);
+	opacity: 0.35;
+	filter: blur(90px);
+	z-index: 0;
+}
+.ckr-hero__img img {
+	position: relative;
+	z-index: 1;
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Иллюстрация «было → стало» (страница «Рерайт сайта») */
+.rerait-hero__visual {
+	position: relative;
+	min-height: 460px;
+}
+.rerait-hero__card {
+	position: absolute;
+	background: var(--white);
+	border-radius: 16px;
+	padding: 26px 30px;
+	font-size: 16px;
+	line-height: 1.55;
+	color: var(--granite);
+	box-shadow: 0 24px 60px rgba(37, 52, 68, 0.10);
+}
+.rerait-hero__card-label {
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--gray);
+	padding-bottom: 10px;
+}
+.rerait-hero__card_before {
+	top: 0;
+	left: 0;
+	width: 62%;
+	transform: rotate(-2deg);
+}
+.rerait-hero__card_after {
+	top: 150px;
+	right: 0;
+	width: 66%;
+	border: 2px solid var(--golden);
+	color: var(--lightblack);
+	z-index: 2;
+}
+.rerait-hero__card-btn {
+	margin-top: 18px;
+	background: var(--midnight);
+	color: var(--breeze);
+	border-radius: 8px;
+	text-align: center;
+	padding: 14px;
+	font-weight: bold;
+	font-size: 14px;
+}
+.rerait-hero__check {
+	position: absolute;
+	top: -16px;
+	right: -16px;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--golden);
+	color: var(--lightblack);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.rerait-hero__check svg { width: 20px; height: 20px; }
+.rerait-hero__close {
+	position: absolute;
+	top: 14px;
+	right: 16px;
+	border: 0;
+	background: transparent;
+	color: var(--gray);
+	font-size: 22px;
+	line-height: 1;
+}
+.rerait-hero__skeleton { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; }
+.rerait-hero__skeleton span {
+	display: block;
+	height: 10px;
+	border-radius: 5px;
+	background: var(--whitesmoke);
+}
+.rerait-hero__skeleton span:nth-child(2) { width: 82%; }
+.rerait-hero__skeleton span:nth-child(3) { width: 64%; }
+.rerait-hero__reload {
+	position: absolute;
+	top: 128px;
+	left: 46%;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: var(--golden);
+	color: var(--lightblack);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 3;
+	box-shadow: 0 10px 24px rgba(246, 204, 47, 0.45);
+}
+.rerait-hero__reload svg { width: 22px; height: 22px; }
+
+/* Тёмная карточка с графиком заявок */
+.rerait-hero__chart {
+	position: absolute;
+	bottom: 0;
+	left: 6%;
+	width: 46%;
+	background: var(--midnight);
+	border-radius: 16px;
+	padding: 24px 26px 20px;
+	z-index: 1;
+}
+.rerait-hero__chart-title {
+	color: var(--breeze);
+	font-size: 14px;
+	font-weight: 600;
+	padding-bottom: 16px;
+}
+.rerait-hero__bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	height: 90px;
+}
+.rerait-hero__bars span {
+	flex: 1;
+	border-radius: 6px 6px 0 0;
+	background: var(--breeze);
+	height: 35%;
+}
+.rerait-hero__bars span:nth-child(2) { height: 45%; }
+.rerait-hero__bars span:nth-child(3) { height: 40%; }
+.rerait-hero__bars span.up { background: var(--golden); height: 62%; }
+.rerait-hero__bars span.up:nth-child(5) { height: 78%; }
+.rerait-hero__bars span.up:nth-child(6) { height: 96%; }
+.rerait-hero__chart-legend {
+	display: flex;
+	justify-content: space-between;
+	color: var(--grayish);
+	font-size: 12px;
+	padding-top: 10px;
+}
+
+
+/* ---------- Карточка с жёлтой иконкой (признаки / факторы) ---------- */
+.rerait-sign {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 34px 30px;
+	height: 100%;
+}
+.rerait-sign__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 14px;
+	background: var(--golden);
+	color: var(--lightblack);
+	margin-bottom: 22px;
+}
+.rerait-sign__icon svg { width: 26px; height: 26px; }
+.rerait-sign h3 { padding-bottom: 12px; }
+.rerait-sign p { font-size: 15px; line-height: 1.55; }
+
+
+/* ---------- Статистика (плашки «от 3 дней» и т.п.) ---------- */
+.ckr-stat {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 28px 30px;
+	height: 100%;
+}
+.ckr-stat .desc { color: var(--granite); font-size: 15px; line-height: 1.5; }
+
+
+/* ---------- Пример «было → стало» ---------- */
+.rerait-example__group {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 30px;
+}
+.rerait-example__name { font-size: 18px; padding-bottom: 20px; }
+.rerait-example__card {
+	border-radius: 14px;
+	padding: 22px 26px;
+	height: 100%;
+	font-size: 15px;
+	line-height: 1.55;
+}
+.rerait-example__card span {
+	display: block;
+	font-size: 12px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--gray);
+	padding-bottom: 8px;
+}
+.rerait-example__card_before { background: var(--breeze); color: var(--granite); }
+.rerait-example__card_after {
+	background: var(--white);
+	border: 2px solid var(--golden);
+	color: var(--lightblack);
+}
+.rerait-example__arrow {
+	width: 52px;
+	height: 52px;
+	margin: 0 auto;
+	border-radius: 50%;
+	background: var(--golden);
+	color: var(--lightblack);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 24px;
+	font-weight: bold;
+}
+
+
+/* ---------- Что делаем (тёмная секция, карточки 01–08) ---------- */
+.rerait-work .text-grayish { color: var(--grayish) !important; }
+.rerait-work__item {
+	background: var(--sapphire);
+	border-radius: 16px;
+	padding: 30px 28px;
+	height: 100%;
+}
+.rerait-work__item .point {
+	color: var(--golden);
+	font-weight: bold;
+	font-size: 14px;
+	padding-bottom: 16px;
+}
+.rerait-work__item h3 { color: var(--white); padding-bottom: 12px; }
+.rerait-work__item .desc {
+	color: var(--grayish);
+	font-size: 15px;
+	line-height: 1.55;
+}
+/* На тёмном #0F1724 карточки чуть светлее фона */
+.bg-color_ink .rerait-work__item { background: #1A2433; }
+
+
+/* ---------- Этапы (6 карточек с круглым номером) ---------- */
+.rerait-steps__grid {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 24px;
+}
+.rerait-step {
+	position: relative;
+	background: var(--white);
+	border-radius: 20px;
+	padding: 26px 22px;
+}
+.rerait-step__num {
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	background: var(--midnight);
+	color: var(--breeze);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: bold;
+	font-size: 14px;
+	margin-bottom: 20px;
+}
+.rerait-step_final .rerait-step__num { background: var(--golden); color: var(--lightblack); }
+.rerait-step h3 { padding-bottom: 10px; }
+.rerait-step p { font-size: 14px; line-height: 1.55; }
+/* Соединительная линия между шагами на десктопе */
+@media (min-width: 1200px) {
+	.rerait-step:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: 49px;
+		left: calc(26px + 46px);
+		right: -2px;
+		height: 2px;
+		background: var(--whitesmoke);
+		z-index: -1;
+	}
+}
+
+
+/* ---------- Карточки «День N» с чек-листом (процесс лендинга) ---------- */
+.ckr-day {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 34px 30px;
+	height: 100%;
+}
+.ckr-day__badge {
+	display: inline-block;
+	background: var(--golden);
+	color: #111923;
+	border-radius: 8px;
+	padding: 7px 14px;
+	font-size: 13px;
+	font-weight: bold;
+	margin-bottom: 18px;
+}
+.ckr-day h3 { padding-bottom: 6px; }
+.ckr-day__list {
+	list-style: none;
+	padding: 16px 0 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.ckr-day__list li {
+	position: relative;
+	padding-left: 32px;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--granite);
+}
+.ckr-day__list li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 1px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--golden) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5L10 17.5L19 7' stroke='%23111923' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+
+/* ---------- Нумерованный список с разделителями (01–04) ---------- */
+.ckr-numlist__item {
+	display: grid;
+	grid-template-columns: 56px 1fr;
+	gap: 20px;
+	padding: 30px 0;
+	border-bottom: 1px solid var(--whitesmoke);
+}
+.ckr-numlist__item:first-child { padding-top: 6px; }
+.ckr-numlist__item:last-child { border-bottom: 0; }
+.ckr-numlist__num {
+	font-family: 'OpenSans-Bold', sans-serif;
+	font-size: 14px;
+	color: var(--lightblack);
+}
+.ckr-numlist h3 { padding-bottom: 10px; }
+.ckr-numlist p { font-size: 15px; line-height: 1.55; }
+
+
+/* ---------- Тёмная карточка «Подход CKR» ---------- */
+.ckr-approach {
+	background: #1E2A36;
+	border-radius: 24px;
+	padding: 48px 44px;
+	height: 100%;
+}
+.ckr-approach p {
+	color: #C9D2DC;
+	font-size: 20px;
+	line-height: 1.6;
+}
+.ckr-approach__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding-top: 28px;
+}
+.ckr-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	color: var(--white);
+	border-radius: 999px;
+	padding: 10px 18px;
+	font-size: 14px;
+	font-weight: 600;
+}
+.ckr-chip__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--golden);
+	color: #111923;
+	flex: none;
+}
+.ckr-chip__icon svg { width: 12px; height: 12px; }
+
+
+/* ---------- Сравнение (4 колонки, страница «Рерайт сайта») ---------- */
+.rerait-compare__table {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 10px 30px 30px;
+}
+.rerait-compare__row {
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr 1fr;
+	align-items: center;
+	border-bottom: 1px solid var(--whitesmoke);
+}
+.rerait-compare__row:last-child { border-bottom: 0; }
+.rerait-compare__row_head { font-size: 14px; color: var(--gray); }
+.rerait-compare__cell { padding: 20px 15px; text-align: center; font-size: 15px; }
+.rerait-compare__cell_what { text-align: left; }
+.rerait-compare__cell_ckr {
+	background: var(--golden);
+	font-weight: 600;
+}
+.rerait-compare__row_head .rerait-compare__cell_ckr {
+	border-radius: 14px 14px 0 0;
+	color: var(--lightblack);
+}
+.rerait-compare__row:last-child .rerait-compare__cell_ckr { border-radius: 0 0 14px 14px; }
+.rerait-compare__yes {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--white);
+	color: var(--golden);
+}
+.rerait-compare__yes svg { width: 15px; height: 15px; }
+.rerait-compare__yes_dark { background: var(--midnight); color: var(--breeze); }
+.rerait-compare__cell_ckr .rerait-compare__yes { background: var(--white); color: var(--golden); }
+.rerait-compare__no { color: var(--lighgray); font-size: 20px; }
+
+
+/* ---------- Выводы: текстовая часть ---------- */
+.vyvody-list {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	column-gap: 56px;
+}
+.vyvody-item {
+	display: grid;
+	grid-template-columns: 52px 1fr;
+	gap: 20px;
+	padding: 26px 0;
+	border-bottom: 1px solid var(--whitesmoke);
+}
+.vyvody-item__num {
+	font-family: 'OpenSans-Bold', sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: var(--golden);
+	padding-top: 2px;
+}
+.vyvody-item h3 { padding-bottom: 10px; }
+.vyvody-item p { font-size: 15px; line-height: 1.6; margin: 0; }
+/* Ненавязчивая подсветка метрик рядом с заголовком пункта */
+.vyvody-metric {
+	display: inline-block;
+	vertical-align: 2px;
+	background: #FFF3C4;
+	color: var(--lightblack);
+	border-radius: 6px;
+	padding: 3px 9px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+}
+
+/* ---------- Выводы: выделенный заголовок над слайдером ---------- */
+.vyvody-lead {
+	position: relative;
+	background: #1E2A36;
+	border-radius: 20px;
+	padding: 34px 44px;
+	margin: 56px 0 34px;
+	overflow: hidden;
+}
+.vyvody-lead::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 6px;
+	background: var(--golden);
+}
+.vyvody-lead p {
+	margin: 0;
+	color: var(--white);
+	font-size: 20px;
+	line-height: 1.55;
+	font-weight: 600;
+	max-width: 900px;
+}
+
+/* ---------- Выводы: слайдер карточек ---------- */
+.vyvody-slider__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-bottom: 20px;
+}
+.vyvody-slider__hint { font-size: 14px; color: var(--gray); }
+.vyvody-slider__nav { display: flex; gap: 10px; }
+.vyvody-slider__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	border: 1px solid var(--beard);
+	border-radius: 50%;
+	background: var(--white);
+	color: var(--lightblack);
+	cursor: pointer;
+	transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+.vyvody-slider__arrow svg { width: 20px; height: 20px; }
+.vyvody-slider__arrow:hover:not(:disabled) { background: var(--golden); border-color: var(--golden); }
+.vyvody-slider__arrow:disabled { opacity: 0.35; cursor: default; }
+
+.vyvody-slider__track {
+	display: flex;
+	gap: 24px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	padding-bottom: 4px;
+	cursor: grab;
+}
+.vyvody-slider__track::-webkit-scrollbar { display: none; }
+.vyvody-slider__track.vyvody-slider__track_drag { cursor: grabbing; scroll-snap-type: none; }
+
+.vyvody-card {
+	flex: 0 0 calc((100% - 48px) / 3);
+	min-width: 0;
+	scroll-snap-align: start;
+	display: flex;
+	flex-direction: column;
+	text-align: left;
+	background: var(--white);
+	border: 0;
+	border-radius: 20px;
+	padding: 0;
+	overflow: hidden;
+	cursor: pointer;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+/* Лёгкий hover-стейт: подъём, тень и лёгкий зум изображения */
+.vyvody-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 36px rgba(17, 25, 35, 0.12);
+}
+.vyvody-card__img {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	background: var(--whitesmoke);
+}
+.vyvody-card__img img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	user-select: none;
+	-webkit-user-drag: none;
+	transition: transform 0.5s ease;
+}
+.vyvody-card:hover .vyvody-card__img img { transform: scale(1.045); }
+/* Значок PDF в углу карточки */
+.vyvody-card__pdf {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: var(--golden);
+	color: var(--lightblack);
+	border-radius: 8px;
+	padding: 6px 12px;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	box-shadow: 0 6px 16px rgba(17, 25, 35, 0.18);
+}
+.vyvody-card__pdf::before {
+	content: '';
+	width: 12px;
+	height: 14px;
+	background: currentColor;
+	clip-path: polygon(0 0, 70% 0, 100% 28%, 100% 100%, 0 100%);
+	opacity: 0.85;
+}
+.vyvody-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 24px 26px 28px;
+}
+.vyvody-card__title {
+	font-family: 'OpenSans-Bold', sans-serif;
+	font-size: 17px;
+	line-height: 1.4;
+	color: var(--lightblack);
+}
+.vyvody-card__desc { font-size: 14px; line-height: 1.55; color: var(--granite); }
+
+
+/* ---------- Сравнение «Редизайн vs Новый сайт» (3 колонки) ---------- */
+.ckr-versus {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 16px 40px 24px;
+}
+.ckr-versus__row {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr 1fr;
+	align-items: center;
+	border-bottom: 1px solid var(--whitesmoke);
+}
+.ckr-versus__row:last-child { border-bottom: 0; }
+.ckr-versus__row_head {
+	font-size: 13px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--lightblack);
+}
+.ckr-versus__cell { padding: 22px 16px; font-size: 16px; }
+.ckr-versus__cell:first-child { font-weight: 600; padding-left: 0; }
+.ckr-versus__ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	flex: none;
+	margin-right: 14px;
+	vertical-align: middle;
+}
+.ckr-versus__ico svg { width: 14px; height: 14px; }
+.ckr-versus__ico_yes { background: var(--golden); color: #111923; }
+.ckr-versus__ico_no { background: var(--whitesmoke); color: var(--grayish); }
+.ckr-versus__no { color: var(--gray); }
+
+
+/* ---------- Кейсы (светлые карточки) ----------
+   Тег .category и .subitem — как в блоке проектов сайта,
+   карточка .rerait-case — новая (компактный вариант по макету). */
+.rerait-case {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 30px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.rerait-case .category { font-size: 12px; font-weight: bold; }
+.rerait-case h3 { line-height: 1.35; }
+.rerait-case__stats { padding-top: 24px; }
+.rerait-case__stat { padding-bottom: 18px; }
+.rerait-case__stat .name {
+	font-size: 30px;
+	font-family: 'OpenSans-Bold', sans-serif;
+	padding-bottom: 4px;
+}
+.rerait-case__stat .desc { color: var(--granite); }
+.rerait-case__link {
+	margin-top: auto;
+	padding-top: 10px;
+	color: var(--lightblack) !important;
+	font-size: 15px;
+}
+.rerait-case__link:hover { color: var(--darkgold) !important; }
+
+
+/* ---------- Кейсы широкие тёмные (redesign) ---------- */
+.ckr-case-wide {
+	position: relative;
+	border-radius: 24px;
+	overflow: hidden;
+	background: #141E2E;
+	padding: 44px 48px;
+}
+.ckr-case-wide::before,
+.ckr-case-wide::after {
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	z-index: 0;
+}
+.ckr-case-wide::before { /* золотое свечение */
+	right: -90px;
+	top: -110px;
+	width: 380px;
+	height: 380px;
+	background: radial-gradient(circle at 40% 40%, rgba(246, 204, 47, 0.30), rgba(246, 204, 47, 0) 65%);
+}
+.ckr-case-wide::after { /* сизый круг */
+	right: 130px;
+	bottom: -170px;
+	width: 330px;
+	height: 330px;
+	background: radial-gradient(circle at 40% 40%, rgba(144, 160, 184, 0.25), rgba(144, 160, 184, 0) 65%);
+}
+.ckr-case-wide__row {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 40px;
+	flex-wrap: wrap;
+}
+.ckr-case-wide__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.ckr-case-wide__tag {
+	background: var(--golden);
+	color: #111923;
+	border-radius: 8px;
+	padding: 6px 14px;
+	font-size: 11px;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.ckr-case-wide__tag_ghost {
+	background: rgba(255, 255, 255, 0.10);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	color: var(--white);
+}
+.ckr-case-wide h3 { color: var(--white); max-width: 430px; line-height: 1.3; }
+.ckr-case-wide__link {
+	display: inline-block;
+	margin-top: 18px;
+	color: var(--golden) !important;
+	font-weight: 600;
+	font-size: 14px;
+}
+.ckr-case-wide__stats {
+	display: flex;
+	gap: 44px;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 16px;
+	padding: 26px 34px;
+}
+.ckr-case-wide__stat .name {
+	font-size: 34px;
+	font-family: 'OpenSans-Bold', sans-serif;
+	color: var(--white);
+	padding-bottom: 4px;
+	white-space: nowrap;
+}
+.ckr-case-wide__stat .desc { color: var(--grayish); font-size: 13px; }
+
+
+/* ---------- FAQ ----------
+   Разметка сайтовая; переопределяем иконку аккордеона
+   на «плюс» в круге, как в макете. */
+.rerait-faq .accordion-item { border: 0; border-bottom: 1px solid var(--whitesmoke); }
+.rerait-faq .accordion-button {
+	font-size: 20px;
+	font-family: 'OpenSans-Semibold', sans-serif;
+	color: var(--lightblack);
+	background: transparent;
+	box-shadow: none;
+}
+.rerait-faq .accordion-button:not(.collapsed) { background: transparent; }
+.rerait-faq .accordion-button::after {
+	content: '+';
+	background-image: none;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background-color: var(--breeze);
+	color: var(--lightblack);
+	font-size: 24px;
+	font-weight: normal;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+}
+.rerait-faq .accordion-button:not(.collapsed)::after {
+	content: '−';
+	background-color: var(--golden);
+	transform: none;
+}
+.rerait-faq .accordion-body { color: var(--granite); font-size: 16px; line-height: 1.6; padding-top: 0; }
+/* FAQ на белой карточке (landings / redesign: плашки-вопросы) */
+.ckr-faq-cards .accordion-item {
+	border: 0;
+	background: var(--white);
+	border-radius: 14px;
+	margin-bottom: 14px;
+}
+.ckr-faq-cards .accordion-button { border-radius: 14px; padding: 22px 26px; font-size: 17px; }
+.ckr-faq-cards .accordion-body { padding: 0 26px 22px; font-size: 15px; }
+
+
+/* ---------- Форма заявки ----------
+   База — сайтовой .cooperation (золотой градиент ::before).
+   По макету блок во всю ширину, две колонки. */
+.rerait-form { max-width: 100%; padding: 80px 0; }
+.rerait-form::before { border-radius: 0; }
+.rerait-form .fs-h2 { line-height: 1.15; }
+
+.rerait-form__plus {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 16px;
+	color: var(--midnight);
+}
+.rerait-form__check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--midnight);
+	color: var(--golden);
+	flex: none;
+}
+.rerait-form__check svg { width: 14px; height: 14px; }
+
+.rerait-form__form .form-row input { width: 100%; }
+.rerait-form__form input[type="checkbox"] { width: 26px; height: 26px; flex: none; }
+.rerait-form__form label a { text-decoration: underline; }
+.rerait-form__form .btn-middle { min-width: 100%; }
+
+
+/* ---------- Advert: форматы рекламы (карточка с мини-макетом) ---------- */
+.ckr-format {
+	background: var(--white);
+	border-radius: 20px;
+	padding: 24px;
+	height: 100%;
+}
+.ckr-format__mock {
+	background: var(--breeze);
+	border-radius: 14px;
+	height: 130px;
+	margin-bottom: 22px;
+	padding: 18px;
+	display: flex;
+	gap: 12px;
+	align-items: stretch;
+	overflow: hidden;
+}
+.ckr-format__mock_col { display: flex; flex-direction: column; gap: 8px; justify-content: center; flex: 1; }
+.ckr-format__line { display: block; height: 8px; border-radius: 4px; background: #D8DFEC; }
+.ckr-format__img {
+	flex: 1;
+	background: #E3E8F2;
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #9AA7BC;
+}
+.ckr-format__img svg { width: 22px; height: 22px; }
+.ckr-format h3 { padding-bottom: 10px; }
+.ckr-format p { font-size: 14px; line-height: 1.55; }
+
+
+/* ---------- Тёмная секция с шагами в ряд (advert: 5, redesign: 6) ---------- */
+.ckr-dark { position: relative; overflow: hidden; }
+.ckr-dark::after { /* декоративное золотое кольцо в углу */
+	content: '';
+	position: absolute;
+	right: -140px;
+	top: -140px;
+	width: 340px;
+	height: 340px;
+	border-radius: 50%;
+	border: 70px solid rgba(246, 204, 47, 0.18);
+	z-index: 0;
+}
+.ckr-dark > * { position: relative; z-index: 1; }
+.ckr-steps {
+	display: grid;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 20px;
+	overflow: hidden;
+}
+.ckr-steps_5 { grid-template-columns: repeat(5, 1fr); }
+.ckr-steps_6 { grid-template-columns: repeat(6, 1fr); }
+.ckr-steps__item {
+	position: relative;
+	padding: 30px 24px;
+	border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ckr-steps__item:first-child { border-left: 0; }
+.ckr-steps__num {
+	color: var(--golden);
+	font-family: 'OpenSans-Bold', sans-serif;
+	font-size: 14px;
+	padding-bottom: 18px;
+}
+/* золотая стрелка на границе между шагами */
+.ckr-steps__item:not(:first-child) .ckr-steps__num::before {
+	content: '→';
+	position: absolute;
+	left: -39px;
+	top: 22px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--golden);
+	color: #111923;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	font-weight: bold;
+}
+.ckr-steps h3 { color: var(--white); font-size: 18px; padding-bottom: 10px; }
+.ckr-steps p { color: var(--grayish); font-size: 14px; line-height: 1.55; margin: 0; }
+
+
+/* ---------- Жёлтая CTA-плашка (advert) ---------- */
+.ckr-cta {
+	position: relative;
+	overflow: hidden;
+	background: var(--golden);
+	border-radius: 28px;
+	padding: 48px 56px;
+}
+.ckr-cta::after {
+	content: '';
+	position: absolute;
+	right: -70px;
+	bottom: -110px;
+	width: 300px;
+	height: 300px;
+	border-radius: 50%;
+	background: rgba(37, 52, 68, 0.10);
+	z-index: 0;
+}
+.ckr-cta > * { position: relative; z-index: 1; }
+.ckr-cta__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #111923;
+}
+.ckr-cta__chip svg {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #111923;
+	color: var(--golden);
+	padding: 5px;
+	flex: none;
+}
+
+
+/* ---------- Карточка с номером на белой секции (redesign «Что входит») ---------- */
+.ckr-numcard {
+	background: var(--breeze);
+	border-radius: 16px;
+	padding: 28px;
+	height: 100%;
+}
+.ckr-numcard .point {
+	font-family: 'OpenSans-Bold', sans-serif;
+	font-size: 14px;
+	color: var(--lightblack);
+	padding-bottom: 14px;
+}
+.ckr-numcard h3 { padding-bottom: 10px; }
+.ckr-numcard p { font-size: 14px; color: var(--granite); line-height: 1.55; margin: 0; }
+
+
+/* ---------- Ховеры: кнопки, ссылки, контролы ---------- */
+.rerait-btn-dark, .rerait-btn-light, .ckr-btn-yellow {
+	transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.rerait-btn-dark:hover {
+	background-color: #2A3A4D;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(17, 25, 35, 0.22);
+}
+.rerait-btn-light:hover {
+	border-color: var(--lightblack);
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(17, 25, 35, 0.10);
+}
+.ckr-btn-yellow:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(246, 204, 47, 0.40);
+}
+.rerait-btn-dark:active, .rerait-btn-light:active, .ckr-btn-yellow:active {
+	transform: translateY(0);
+	box-shadow: none;
+}
+.bx-breadcrumb a .bx-breadcrumb-item-text,
+.bx-breadcrumb a { transition: color 0.25s ease; }
+.bx-breadcrumb a:hover .bx-breadcrumb-item-text { color: var(--lightblack); }
+
+
+.ckr-case-wide, .ckr-numcard, .rerait-case, .ckr-format, .ckr-day {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ckr-case-wide:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(15, 23, 36, 0.35); }
+.ckr-numcard:hover, .rerait-case:hover, .ckr-format:hover, .ckr-day:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 36px rgba(17, 25, 35, 0.10);
+}
+.ckr-case-wide a, .rerait-case__link { transition: color 0.25s ease; }
+.ckr-case-wide a:hover { color: var(--lightgold) !important; }
+
+
+/* ---------- Карусель hero (landings) ---------- */
+.ckr-carousel { position: relative; }
+.ckr-carousel::before {                              /* золотое свечение, как в макете */
+	content: '';
+	position: absolute;
+	top: 6%;
+	left: 12%;
+	width: 72%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--golden);
+	opacity: 0.35;
+	filter: blur(90px);
+	z-index: 0;
+}
+.ckr-carousel__window {
+	position: relative;
+	z-index: 1;
+	background: var(--white);
+	border-radius: 20px;
+	box-shadow: 0 30px 60px -20px rgba(15, 23, 36, 0.25);
+	overflow: hidden;
+}
+.ckr-carousel__topbar {
+	display: flex;
+	gap: 6px;
+	padding: 14px 16px;
+	border-bottom: 1px solid #E3E5F0;
+}
+.ckr-carousel__lamp {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: #DDE1EE;
+}
+.ckr-carousel__lamp_gold { background: var(--golden); }
+.ckr-carousel__viewport { overflow: hidden; cursor: grab; }
+.ckr-carousel__viewport:active { cursor: grabbing; }
+.ckr-carousel__track {
+	display: flex;
+	transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ckr-carousel__slide { flex: 0 0 100%; min-width: 0; }
+.ckr-carousel__slide img {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+.ckr-carousel__dots {
+	position: absolute;
+	left: 16px;
+	bottom: 14px;
+	display: flex;
+	gap: 10px;
+	padding: 8px 10px;
+	background: rgba(255, 255, 255, 0.75);
+	backdrop-filter: blur(4px);
+	border-radius: 999px;
+}
+.ckr-carousel__dot {
+	width: 11px;
+	height: 11px;
+	border: 0;
+	border-radius: 50%;
+	padding: 0;
+	background: #28303F;
+	cursor: pointer;
+	transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.ckr-carousel__dot.active { background: var(--golden); }
+.ckr-carousel__dot:hover { transform: scale(1.25); }
+.ckr-carousel__notice {
+	position: absolute;
+	right: 26px;
+	bottom: -32px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	background: #1E2A36;
+	border-radius: 18px;
+	padding: 18px;
+	color: var(--white);
+	box-shadow: 0 24px 48px -18px rgba(15, 23, 36, 0.45);
+}
+.ckr-carousel__notice-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	background: var(--golden);
+	color: #111923;
+	flex: none;
+}
+.ckr-carousel__notice-icon svg { width: 20px; height: 20px; }
+.ckr-carousel__notice-text { display: flex; flex-direction: column; gap: 3px; }
+.ckr-carousel__notice-text strong { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.ckr-carousel__notice-text small { font-size: 12px; color: rgba(255, 255, 255, 0.55); }
+
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1199px) {
+	.rerait-steps__grid { grid-template-columns: repeat(3, 1fr); }
+	.rerait-hero__visual { min-height: 420px; }
+	.ckr-steps_5, .ckr-steps_6 { grid-template-columns: repeat(2, 1fr); }
+	.ckr-steps__item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+	.ckr-steps__item:nth-child(-n+2) { border-top: 0; }
+	.ckr-steps__item:not(:first-child) .ckr-steps__num::before { display: none; }
+	.ckr-case-wide__stats { flex-wrap: wrap; gap: 24px; }
+	.vyvody-list { column-gap: 36px; }
+	.vyvody-card { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 767px) {
+	.rerait-steps__grid { grid-template-columns: repeat(2, 1fr); }
+	.rerait-hero__visual { min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+	.rerait-hero__card,
+	.rerait-hero__chart {
+		position: static;
+		width: 100%;
+		transform: none;
+	}
+	.rerait-hero__reload { display: none; }
+	.rerait-compare__table { padding: 5px 15px 15px; overflow-x: auto; }
+	.rerait-compare__row { grid-template-columns: 1.6fr 0.8fr 0.8fr 1fr; min-width: 560px; }
+	.rerait-compare__cell { padding: 14px 8px; font-size: 13px; }
+	.rerait-form { padding: 40px 20px; }
+	.ckr-versus { padding: 10px 20px 16px; overflow-x: auto; }
+	.ckr-versus__row { min-width: 540px; grid-template-columns: 1.2fr 1fr 1fr; }
+	.ckr-versus__cell { padding: 14px 10px; font-size: 14px; }
+	.ckr-versus__cell:first-child { padding-left: 0; }
+	.ckr-cta { padding: 34px 24px; }
+	.ckr-case-wide { padding: 30px 24px; }
+	.ckr-approach { padding: 32px 24px; }
+	.ckr-approach p { font-size: 17px; }
+	.vyvody-list { grid-template-columns: 1fr; }
+	.vyvody-item { grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; }
+	.vyvody-lead { padding: 26px 24px; margin: 40px 0 28px; }
+	.vyvody-lead p { font-size: 17px; }
+	.vyvody-card { flex-basis: 78%; }
+}
+@media (max-width: 575px) {
+	.rerait-steps__grid { grid-template-columns: 1fr; }
+	.rerait-tag { width: 100%; }
+	.rerait-btn-dark, .rerait-btn-light, .ckr-btn-yellow { width: 100%; text-align: center; }
+	.ckr-steps_5, .ckr-steps_6 { grid-template-columns: 1fr; }
+	.ckr-steps__item:nth-child(-n+2) { border-top: 0; }
+	.ckr-steps__item + .ckr-steps__item { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+	.ckr-numlist__item { grid-template-columns: 40px 1fr; gap: 14px; }
+	.ckr-carousel__notice { right: 10px; bottom: -22px; padding: 12px 14px; gap: 10px; }
+	.ckr-carousel__notice-icon { width: 34px; height: 34px; border-radius: 10px; }
+	.ckr-carousel__notice-text strong { font-size: 13px; }
+	.ckr-carousel__notice-text small { font-size: 11px; }
+	.ckr-carousel__dots { left: 10px; bottom: 10px; gap: 8px; padding: 6px 8px; }
+	.ckr-carousel__dot { width: 9px; height: 9px; }
+	.vyvody-slider__hint { display: none; }
+	.vyvody-card { flex-basis: 88%; }
+	.vyvody-card__body { padding: 20px 20px 24px; }
+	.vyvody-metric { white-space: normal; }
+}

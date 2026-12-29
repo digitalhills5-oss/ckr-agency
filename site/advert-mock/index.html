@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ваша реклама глазами клиента — CKR Marketing</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="mock.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back-link" href="../advert.html">← Ваша реклама глазами клиента</a>
+    <section class="ckr-mock" aria-labelledby="mockHeading">
+      <h1 id="mockHeading">Примеры рекламы</h1>
+      <div id="mockPlatforms" class="platforms" role="group" aria-label="Рекламная площадка">
+        <button type="button" class="ckr-mock__tab" data-platform="yandex" aria-pressed="true"><span class="icon icon--yandex" aria-hidden="true">Я</span>Яндекс</button>
+        <button type="button" class="ckr-mock__tab" data-platform="yamail" aria-pressed="false"><span class="icon icon--mail" aria-hidden="true">✉</span>Яндекс.Почта</button>
+        <button type="button" class="ckr-mock__tab" data-platform="dzen" aria-pressed="false"><span class="icon icon--dzen" aria-hidden="true">✦</span>Дзен</button>
+        <button type="button" class="ckr-mock__tab" data-platform="avito" aria-pressed="false"><span class="icon icon--avito" aria-hidden="true"></span>Авито</button>
+        <button type="button" class="ckr-mock__tab" data-platform="vk" aria-pressed="false"><span class="icon icon--vk" aria-hidden="true">VK</span>ВКонтакте</button>
+        <button type="button" class="ckr-mock__tab" data-platform="rsya" aria-pressed="false"><span class="icon icon--rsya" aria-hidden="true">◈</span>РСЯ</button>
+      </div>
+
+      <div class="mock-layout">
+        <div id="mockNiches" role="group" aria-label="Ниша">
+          <button type="button" class="ckr-mock__niche" data-niche="all" aria-pressed="true">Все ниши</button>
+          <button type="button" class="ckr-mock__niche" data-niche="realty" aria-pressed="false">Недвижимость</button>
+          <button type="button" class="ckr-mock__niche" data-niche="medicine" aria-pressed="false">Медицина</button>
+          <button type="button" class="ckr-mock__niche" data-niche="production" aria-pressed="false">Производство</button>
+          <button type="button" class="ckr-mock__niche" data-niche="beauty" aria-pressed="false">Красота</button>
+          <button type="button" class="ckr-mock__niche" data-niche="restyling" aria-pressed="false">Рестайлинг</button>
+          <button type="button" class="ckr-mock__niche" data-niche="commerce" aria-pressed="false">Коммерция</button>
+          <button type="button" class="ckr-mock__niche" data-niche="travel" aria-pressed="false">Отдых</button>
+          <button type="button" class="ckr-mock__niche" data-niche="rsya" aria-pressed="false">РСЯ</button>
+        </div>
+        <div class="mock-content">
+          <div class="mock-copy" aria-live="polite">
+            <h2 id="mockTitle">Примеры на поиске Яндекса</h2>
+            <p id="mockDesc">Так может выглядеть ваше объявление в поисковой выдаче Яндекса. Мы поможем подобрать эффективные заголовки, тексты, изображения и расширения, чтобы ваша реклама привлекала внимание и приносила клиентов.</p>
+            <div class="mock-example" id="mockExample" hidden>
+              <strong id="mockExampleTitle"></strong>
+              <p id="mockExampleText"></p>
+            </div>
+          </div>
+          <div class="mock-preview" id="mockPreview" aria-label="Галерея рекламных примеров">
+            <div id="mockGallery">
+              <h3>Коттеджный посёлок «А-Первый»</h3>
+              <div class="gallery-grid">
+                <button type="button" aria-haspopup="dialog"><img src="images/search-mobile.jpg" alt="Мобильное объявление в поиске Яндекса"><span>Мобильный поиск</span></button>
+                <button type="button" aria-haspopup="dialog"><img src="images/wide-banner.jpg" alt="Горизонтальный баннер с фотографией дома"><span>Горизонтальный баннер</span></button>
+                <button type="button" aria-haspopup="dialog"><img src="images/product-cards.jpg" alt="Подборка из трёх карточек загородных домов"><span>Подборка предложений</span></button>
+                <button type="button" aria-haspopup="dialog"><img src="images/image-ad.jpg" alt="Объявление с крупной фотографией дома"><span>Карточка с фото</span></button>
+                <button type="button" aria-haspopup="dialog"><img src="images/text-image-ad.jpg" alt="Объявление, в котором текст расположен над фотографией"><span>Карточка с описанием</span></button>
+                <button type="button" aria-haspopup="dialog"><img src="images/expanded-ad.jpg" alt="Объявление с преимуществами посёлка и кнопкой"><span>Объявление с уточнениями</span></button>
+              </div>
+            </div>
+            <p id="mockEmpty" role="status" hidden>Для этой площадки и ниши пока нет скриншотов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="mockViewer" aria-labelledby="mockViewerCaption">
+    <button class="viewer-close" type="button" aria-label="Закрыть" autofocus>×</button>
+    <figure>
+      <img id="mockViewerImage" alt="">
+      <figcaption id="mockViewerCaption" aria-live="polite"></figcaption>
+    </figure>
+    <div class="viewer-controls">
+      <button type="button" id="mockPrevious" aria-label="Предыдущий слайд">←</button>
+      <button type="button" id="mockNext" aria-label="Следующий слайд">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
