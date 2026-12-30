@@ -53,14 +53,94 @@
   background: var(--breeze, #f7f8ff);
 }
 
+.ckr-website-types__carousel {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  background: #eff5fd;
+}
+
 .ckr-website-types__image {
   display: block;
   width: 100%;
   max-width: none;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  background: #eff5fd;
+}
+
+.ckr-website-types__image[hidden] { display: none; }
+
+.ckr-website-types__arrow,
+.ckr-website-types__dot {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #192b3f;
+  cursor: pointer;
+}
+
+.ckr-website-types__arrow {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(25 43 63 / 15%);
+}
+
+.ckr-website-types__arrow:hover { background: #fff2b8; }
+.ckr-website-types__arrow--prev { left: 8px; }
+.ckr-website-types__arrow--next { right: 8px; }
+
+.ckr-website-types__arrow::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.ckr-website-types__arrow--prev::after {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.ckr-website-types__dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  padding: 2px 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(25 43 63 / 12%);
+}
+
+.ckr-website-types__dot { width: 26px; height: 26px; background: transparent; }
+
+.ckr-website-types__dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7d8999;
+}
+
+.ckr-website-types__dot[aria-current="true"]::after {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 1px solid #192b3f;
+  background: var(--golden, #f6cc2f);
+}
+
+.ckr-website-types__carousel button:focus-visible {
+  outline: 2px solid #192b3f;
+  outline-offset: 2px;
 }
 
 .ckr-website-types__body {

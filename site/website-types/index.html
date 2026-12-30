@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Какие сайты мы разрабатываем — CKR</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="carousel.js" defer></script>
 </head>
 <body class="ckr-website-types-preview">
   <!-- Для интеграции разместите section после .services_catalog .head, перед .source.
-       Подключите styles.css и укажите пути к изображениям из каталога публикации. -->
+       Подключите styles.css и carousel.js, укажите пути к изображениям из каталога публикации. -->
   <section class="ckr-website-types" aria-labelledby="ckr-website-types-title">
     <h2 class="ckr-website-types__title" id="ckr-website-types-title">Какие сайты мы разрабатываем</h2>
     <ul class="ckr-website-types__grid" role="list">
       <li class="ckr-website-types__card">
-        <img class="ckr-website-types__image" src="images/landing.jpg" width="840" height="560" alt="">
+        <div class="ckr-website-types__carousel" role="group" aria-roledescription="карусель" aria-label="Лендинг">
+          <img class="ckr-website-types__image" src="images/landing.jpg" width="784" height="804" alt="Лендинг коттеджного посёлка «А-Первый»">
+          <img class="ckr-website-types__image" src="images/landing-slide-2.jpg" width="784" height="804" alt="Лендинг фруктовых эликсиров Queeteli" hidden>
+        </div>
         <div class="ckr-website-types__body">
           <h3 class="ckr-website-types__name">Лендинг</h3>
           <p class="ckr-website-types__description">Одностраничный сайт для запуска рекламы, проверки спроса, сбора заявок или продаж.</p>
@@ -21,7 +25,10 @@
         </div>
       </li>
       <li class="ckr-website-types__card">
-        <img class="ckr-website-types__image" src="images/services.jpg" width="840" height="560" alt="">
+        <div class="ckr-website-types__carousel" role="group" aria-roledescription="карусель" aria-label="Сайт услуг">
+          <img class="ckr-website-types__image" src="images/services.jpg" width="784" height="804" alt="Сайт Центра управления проектами">
+          <img class="ckr-website-types__image" src="images/services-slide-2.jpg" width="784" height="804" alt="Сайт подбора ассистентов Smart & Talented" hidden>
+        </div>
         <div class="ckr-website-types__body">
           <h3 class="ckr-website-types__name">Сайт услуг</h3>
           <p class="ckr-website-types__description">Многостраничный сайт с отдельными страницами услуг, формами заявок и структурой для SEO.</p>
@@ -29,7 +36,10 @@
         </div>
       </li>
       <li class="ckr-website-types__card">
-        <img class="ckr-website-types__image" src="images/shop.jpg" width="840" height="560" alt="">
+        <div class="ckr-website-types__carousel" role="group" aria-roledescription="карусель" aria-label="Интернет-магазин">
+          <img class="ckr-website-types__image" src="images/shop.jpg" width="784" height="804" alt="Интернет-магазин мебели и техники «Декорация»">
+          <img class="ckr-website-types__image" src="images/shop-slide-2.jpg" width="784" height="804" alt="Интернет-магазин Miele Russian Club" hidden>
+        </div>
         <div class="ckr-website-types__body">
           <h3 class="ckr-website-types__name">Интернет-магазин</h3>
           <p class="ckr-website-types__description">Сайт для онлайн-продаж с каталогом, фильтрами, корзиной и оплатой заказа.</p>
@@ -37,7 +47,10 @@
         </div>
       </li>
       <li class="ckr-website-types__card">
-        <img class="ckr-website-types__image" src="images/corporate.jpg" width="840" height="560" alt="">
+        <div class="ckr-website-types__carousel" role="group" aria-roledescription="карусель" aria-label="Корпоративный сайт">
+          <img class="ckr-website-types__image" src="images/corporate.jpg" width="784" height="804" alt="Корпоративный сайт группы компаний АРСА">
+          <img class="ckr-website-types__image" src="images/corporate-slide-2.jpg" width="784" height="804" alt="Корпоративный сайт «Промавторемонт»" hidden>
+        </div>
         <div class="ckr-website-types__body">
           <h3 class="ckr-website-types__name">Корпоративный сайт</h3>
           <p class="ckr-website-types__description">Сайт компании с информацией о бизнесе, команде, проектах и контактами для клиентов и партнёров.</p>
